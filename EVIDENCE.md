@@ -26,13 +26,27 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R5, test_process_calculation in test_batch_calculator.py. The test checks that adding 2 and 3 returns a successful result of 5 with an empty error code.
+
+- Expected result and actual failure: expected result was ("OK", 5, ""), though it failed due to process_calculation throwing NotImplementedError. Local test gave 1 failed and 6 succeeded
+- Before/fix commits: Before: `ca15a327730de90eb6302067e07c61589c52de82`. Fix: `0debc79c9467f6079133ee9f1de141611c21ce25`.
+- Failing/passing local runs: - `python3 -m pytest -v`. Failing output: `evidence/local-before.txt`. Passing output: `evidence/local-after.txt`.
+- Failing/passing CI runs:
+  - Failing: https://github.com/imregd/calculator/actions/runs/45298824951
+    - Commit: `ca15a327730de90eb6302067e07c61589c52de82`
+    - Saved screenshot: `evidence/CI_evidence_fail_not_Implemented.png`
+  - Passing: https://github.com/imregd/calculator/actions/runs/45514706225
+    - Commit: `0debc79c9467f6079133ee9f1de141611c21ce25`
+    - Saved screenshot: `evidence/successful_CI_push_batch_tests.png`
+- CI diagnosis: - CI diagnosis:
+  - Event: Push to the `devops-coursework` branch.
+  - Runner: GitHub-hosted Ubuntu runner (`ubuntu-latest`).
+  - Job: `tests`.
+  - Failed step: Run the tests.
+  - Error: The test command exited with code 1 because
+    `process_calculation` raised `NotImplementedError`.
+  - After implementing the function, the subsequent CI run passed.
+- Cause and implementation fix: The process_calculation function  was unfinished and had a placeholder that raised NotImplementedError. I implemented the function to validate the operation and numeric inputs and do the requested calculation by using the existing calculator functions and then return the required success/error tuple, the original failing test was retained and passed after implementation
 
 ## 3. Repeatable checks and local hook
 
