@@ -1,0 +1,19 @@
+STEP 1/6: FROM docker.io/library/python:3.12-slim
+STEP 2/6: WORKDIR /app
+--> Using cache 0127c0b3c49b615e3d3e456890899996924965d101cfe980b129e04a07b66fee
+--> 0127c0b3c49b
+STEP 3/6: COPY calculator.py .
+--> Using cache 445bb37c28c93ddb33fd1f537a3253a875443d971a10fdaaad8dcbf05e13f03f
+--> 445bb37c28c9
+STEP 4/6: COPY batch_calculator.py .
+--> Using cache 6c548f8bcf094b7d0d63c15723ace8f9107365e4a2fbf9ed2db53e350fdff902
+--> 6c548f8bcf09
+STEP 5/6: COPY batch_runner.py .
+--> Using cache 0efdc5bbdae72f1d6e63b83dd0eaafe0d4e2badbcc30bb81ab5b32ce5d24f0c7
+--> 0efdc5bbdae7
+STEP 6/6: CMD ["python", "batch_runner.py"]
+--> Using cache 37e08680a294195dd63fc4fa3cec9b20fe95ce5852b0110546f4e802d41c2ed0
+COMMIT calculator:1.0
+--> 37e08680a294
+Successfully tagged localhost/calculator:1.0
+37e08680a294195dd63fc4fa3cec9b20fe95ce5852b0110546f4e802d41c2ed0

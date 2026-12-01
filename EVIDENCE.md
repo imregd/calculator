@@ -50,22 +50,33 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+
+- Common check script: check.sh executed locally using ./check.sh and by github actions using same command
+- Prerequisites and hook installation: python3 and development dependancies in requirements-dev.txt. Tracked hook is stored at hooks/pre-commit. On a fresh checkout, install it using git config core.hooksPath hooks (hooks needs executable permission)
+- Blocked commit attempt: base commit: d03bd22d7629d5fd7e50ef08a3ece8f1598aa92f (created no commit as hook prevented commit), changed test_calculator.py add test to an incorrect value (6) and staged the file, then i tried to commit and check.sh executed but 1 test failed and git rejected the commit (evidence in evidence/pre-commit-fail.txt)
+- Permitted commit after the fix: restored original value, hook ran and all tests passed (evidence in evidence/pre-commit-pass.txt), commit: e229946f1fdaf2f96030e1d2b68a6330ce88f0e0
+- Hook limitations and independent CI checks: local hook helps prevent accidental commits with failing tests but is not automatically installed in every freshy clone, and github actions independantly runs check.sh on pushes and pull requests so there is still safe guards in place if local hook is bypassed.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
+
+
+
+
+
+
+
 ## 4. Native and container batch runs
  
 - Native normal/mixed runs: I ran python3 batch_runner.py data/normal.csv results.csv on a Ubuntu Linux machine, giving 	6 succeeded, 0 failed, I then ran python3 batch_runner.py data/mixed.csv mixed-results.csv  which gave 8 records processed, 4 succeeded and 4 failed (DIVISION_BY_ZERO, UNKNOWN_OPERATION and two INVALID_NUMBER)
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag: built image using podman build -t calculator:1.0 . the image uses python 3.12-slim,.  ran the normal dataset using podman run --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results-docker.csv and the mixed dataset using podman run --rm -v .:/app calculator:1.0 python batch_runner.py data/mixed.csv results-docker-mixed.csv.
+- Input/output transfer: project directory mounted into container at /app using -v .:/app, this allowed container to access input CSV files and write generated output csv files to the host machine, output files remained accessible when container was done.
+- Mixed-run interpretation: both native and mixed runs processed all 8 records, with 4 successful and 4 failed (normal supported failures, see native normal/mixed runs). Records after failures were still processed successfully.
+- Python version and Docker environment: environment used python 3.12.3 on ubuntu linux, container used python 3.12.3-slim and was built and run using podman 4.9.3.
+
+
+
 
 ## 5. Container checks in CI during development
 
