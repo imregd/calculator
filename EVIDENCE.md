@@ -67,6 +67,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 
 
+
+
+
+
 ## 4. Native and container batch runs
  
 - Native normal/mixed runs: I ran python3 batch_runner.py data/normal.csv results.csv on a Ubuntu Linux machine, giving 	6 succeeded, 0 failed, I then ran python3 batch_runner.py data/mixed.csv mixed-results.csv  which gave 8 records processed, 4 succeeded and 4 failed (DIVISION_BY_ZERO, UNKNOWN_OPERATION and two INVALID_NUMBER)
