@@ -84,10 +84,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run:  11d24aea504e0141a609432e1a2abb576e838a01, CI RUN: https://github.com/imregd/calculator/actions/runs/46932725750, screenshot: evidence/CI_smoke_test_pass.png
+- Test gate, image build and smoke-test outcomes: tests job ran first and passed,  the container job then built the image using docker build -t calculator:1.0 . the smoke test then ran successfully using the image
+- Smoke fixture and expected-output check: data/smoke.csv contains four test records, data/smoke_expected.csv contains expected results, smoke_test.sh runs batch calculator inside container and compares the output against the expected csv using diff -u --strip-trailing-cr
+short log extract:
+Processed 4 records: 4 succeeded, 0 failed.
+Smoke test passed.
+- Failure handling: container job uses needs: tests so it only ever runs if the tests job passes, the smoke_test.sh script uses set -e which stops if the container command fails, the diff command can return non zero exit status causing CI to fail
 
 ## 6. Reproduction notes
 

@@ -9,36 +9,77 @@ add, subtract, multiply and divide two numbers and then display the result
 
 ## How to run it
 
-execute run.sh
+```bash
+./run.sh
+```
 enter first number, operator (+ - * /), then second number.
 The program prints Result: followed by the answer.
 
 
 sample test:
+```text
 6
 *
 7
-
+```
 this should give 42
+
+
+## Running batch calculator
+
+run batch calculator with an input CSV file:
+
+```bash
+python3 batch_runner.py your_input.csv results.csv
+```
+
+the results are written to results.csv in this case
 
 
 ## Acceptance Criteria
 
 the batch calculator shall perform arithmetic calculations, specifically: Addition, Subtraction, Multiplication and Division
 
-the batch calculator shall handle non zero inputs
+the batch calculator shall handle valid inputs
 
 the batch calculator should return suitable error messages
+
+the batch calculator shall handle division by zero
 
 ## Prerequisites
 
 Python 3
-test dependancy
+test dependancy using requirements-dev.txt which can be installed via:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+
+Docker or podman for containers
 sccm 4910 environment activation command: 
 
+```bash
 source /opt/python-venv/sccm-4910/bin/activate
+```
+```bash
 python3 -m pytest --version
+```
 
 ensure it prints out a version
 
-run ./check.sh to have automated tests
+## Automated tests
+
+run the check script:
+
+```bash
+./check.sh
+```
+
+for automated tests
+
+to enable the local pre-commit hook:
+
+```bash
+git config core.hooksPath hooks
+```
