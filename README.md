@@ -83,3 +83,19 @@ to enable the local pre-commit hook:
 ```bash
 git config core.hooksPath hooks
 ```
+
+
+## Running with docker
+
+build image:
+
+```bash
+docker build -t calculator: 1.0 .
+```
+
+
+run batch calculator inside container:
+
+```bash
+docker run  --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results.csv
+```
