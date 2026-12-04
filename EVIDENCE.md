@@ -38,7 +38,7 @@ missing feature is acceptable; retain the test in the final suite.
   - Passing: https://github.com/imregd/calculator/actions/runs/45514706225
     - Commit: `0debc79c9467f6079133ee9f1de141611c21ce25`
     - Saved screenshot: `evidence/successful_CI_push_batch_tests.png`
-- CI diagnosis: - CI diagnosis:
+- CI diagnosis:
   - Event: Push to the `devops-coursework` branch.
   - Runner: GitHub-hosted Ubuntu runner (`ubuntu-latest`).
   - Job: `tests`.
@@ -52,10 +52,10 @@ missing feature is acceptable; retain the test in the final suite.
 
 
 - Common check script: check.sh executed locally using ./check.sh and by github actions using same command
-- Prerequisites and hook installation: python3 and development dependancies in requirements-dev.txt. Tracked hook is stored at hooks/pre-commit. On a fresh checkout, install it using git config core.hooksPath hooks (hooks needs executable permission)
+- Prerequisites and hook installation: python3 and development dependencies in requirements-dev.txt. Tracked hook is stored at hooks/pre-commit. On a fresh checkout, install it using git config core.hooksPath hooks (hooks needs executable permission)
 - Blocked commit attempt: base commit: d03bd22d7629d5fd7e50ef08a3ece8f1598aa92f (created no commit as hook prevented commit), changed test_calculator.py add test to an incorrect value (6) and staged the file, then i tried to commit and check.sh executed but 1 test failed and git rejected the commit (evidence in evidence/pre-commit-fail.txt)
 - Permitted commit after the fix: restored original value, hook ran and all tests passed (evidence in evidence/pre-commit-pass.txt), commit: e229946f1fdaf2f96030e1d2b68a6330ce88f0e0
-- Hook limitations and independent CI checks: local hook helps prevent accidental commits with failing tests but is not automatically installed in every freshy clone, and github actions independantly runs check.sh on pushes and pull requests so there is still safe guards in place if local hook is bypassed.
+- Hook limitations and independent CI checks: local hook helps prevent accidental commits with failing tests but must be installed manually via git config core.hooksPath hooks, and github actions independently runs check.sh on pushes and pull requests so there is still safe guards in place if local hook is bypassed.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
@@ -94,9 +94,9 @@ Smoke test passed.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: devops-coursework branch, fresh clone. Commit: 5fd56c85bcabd14d7811cf887923056d82c82b76
+- Documented setup and commands tried: followed setup, interactive calculator, batch calculator, automated testing and container instructions in README.md
+- Outcome and any limitations: automated tests passed. However the interactive calculator initially failed due to executable permissions (run.sh), fixed and verified from fresh checkout (commit: 22f001c786748f8049c55f6690efcb2001b764b0), same with pre commit hook too (commit: 5fd56c85bcabd14d7811cf887923056d82c82b76). Batch processing, container image building/execution, smoke test and pre-commit hook all completed successfully
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
