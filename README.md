@@ -49,7 +49,7 @@ the batch calculator shall handle division by zero
 ## Prerequisites
 
 Python 3
-test dependancy using requirements-dev.txt which can be installed via:
+test dependancy using requirements-dev.txt which can be installed via (only if outside lancaster lab/pc):
 
 ```bash
 pip install -r requirements-dev.txt
