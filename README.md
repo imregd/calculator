@@ -90,7 +90,7 @@ git config core.hooksPath hooks
 build image:
 
 ```bash
-docker build -t calculator: 1.0 .
+docker build -t calculator:1.0 .
 ```
 
 
@@ -99,3 +99,13 @@ run batch calculator inside container:
 ```bash
 docker run  --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results.csv
 ```
+## Release Notes
+
+## Version 1.0
+
+- Completed batch calculation functioncality supporting addition, subtraction, multiplication and division
+- Added input validation and error handling
+- Added automated tests using pytest
+- Added a pre-commit hook and GitHub Actions CI workflow
+- Added Docker support for running batch calculations
+- Added a container smoke test to verify expected output in CI

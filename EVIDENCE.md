@@ -26,27 +26,14 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: R5, test_process_calculation in test_batch_calculator.py. The test checks that adding 2 and 3 returns a successful result of 5 with an empty error code.
-
-- Expected result and actual failure: expected result was ("OK", 5, ""), though it failed due to process_calculation throwing NotImplementedError. Local test gave 1 failed and 6 succeeded
-- Before/fix commits: Before: `ca15a327730de90eb6302067e07c61589c52de82`. Fix: `0debc79c9467f6079133ee9f1de141611c21ce25`.
-- Failing/passing local runs: - `python3 -m pytest -v`. Failing output: `evidence/local-before.txt`. Passing output: `evidence/local-after.txt`.
-- Failing/passing CI runs:
-  - Failing: https://github.com/imregd/calculator/actions/runs/45298824951
-    - Commit: `ca15a327730de90eb6302067e07c61589c52de82`
-    - Saved screenshot: `evidence/CI_evidence_fail_not_Implemented.png`
-  - Passing: https://github.com/imregd/calculator/actions/runs/45514706225
-    - Commit: `0debc79c9467f6079133ee9f1de141611c21ce25`
-    - Saved screenshot: `evidence/successful_CI_push_batch_tests.png`
-- CI diagnosis:
-  - Event: Push to the `devops-coursework` branch.
-  - Runner: GitHub-hosted Ubuntu runner (`ubuntu-latest`).
-  - Job: `tests`.
-  - Failed step: Run the tests.
-  - Error: The test command exited with code 1 because
-    `process_calculation` raised `NotImplementedError`.
-  - After implementing the function, the subsequent CI run passed.
-- Cause and implementation fix: The process_calculation function  was unfinished and had a placeholder that raised NotImplementedError. I implemented the function to validate the operation and numeric inputs and do the requested calculation by using the existing calculator functions and then return the required success/error tuple, the original failing test was retained and passed after implementation
+- Requirement and retained test: R5, test_process_calculation in test_batch_calculator.py, the test checks that adding 2 and 3 returns a successful result of 5 with an empty error code.
+- Expected result and actual failure: expected result was ("OK", 5, ""), but it failed as process_calculation threw NotImplementedError, local test gave 1 failed and 6 succeeded
+- Before/fix commits: before: ca15a327730de90eb6302067e07c61589c52de82, fix: 0debc79c9467f6079133ee9f1de141611c21ce25
+- Failing/passing local runs: I ran python3 -m pytest -v before and after the fix (failing output in evidence/local-before.txt, passing output in evidence/local-after.txt)
+- Failing CI run: https://github.com/imregd/calculator/actions/runs/45298824951, commit: ca15a327730de90eb6302067e07c61589c52de82, screenshot: evidence/CI_evidence_fail_not_Implemented.png
+- Passing CI run: https://github.com/imregd/calculator/actions/runs/45514706225, commit: 0debc79c9467f6079133ee9f1de141611c21ce25, screenshot: evidence/successful_CI_push_batch_tests.png
+- CI diagnosis: a push to the devops-coursework branch triggered the run on a GitHub-hosted Ubuntu runner (ubuntu-latest), in the tests job the "Run the tests" step failed with exit code 1 because process_calculation raised NotImplementedError, after I implemented the function the next CI run passed.
+- Cause and implementation fix: the process_calculation function was unfinished and had a placeholder that raised NotImplementedError, I implemented it to validate the operation and numeric inputs, do the requested calculation using the existing calculator functions and then return the required success/error tuple, the original failing test was retained and passed after implementation
 
 ## 3. Repeatable checks and local hook
 
@@ -74,10 +61,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
  
 - Native normal/mixed runs: I ran python3 batch_runner.py data/normal.csv results.csv on a Ubuntu Linux machine, giving 	6 succeeded, 0 failed, I then ran python3 batch_runner.py data/mixed.csv mixed-results.csv  which gave 8 records processed, 4 succeeded and 4 failed (DIVISION_BY_ZERO, UNKNOWN_OPERATION and two INVALID_NUMBER)
-- Container build/run commands and image tag: built image using podman build -t calculator:1.0 . the image uses python 3.12-slim,.  ran the normal dataset using podman run --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results-docker.csv and the mixed dataset using podman run --rm -v .:/app calculator:1.0 python batch_runner.py data/mixed.csv results-docker-mixed.csv.
+- Container build/run commands and image tag: built image using docker build -t calculator:1.0 . the image uses python 3.12-slim,.  ran the normal dataset using docker run --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results-docker.csv and the mixed dataset using docker run --rm -v .:/app calculator:1.0 python batch_runner.py data/mixed.csv results-docker-mixed.csv.
 - Input/output transfer: project directory mounted into container at /app using -v .:/app, this allowed container to access input CSV files and write generated output csv files to the host machine, output files remained accessible when container was done.
-- Mixed-run interpretation: both native and mixed runs processed all 8 records, with 4 successful and 4 failed (normal supported failures, see native normal/mixed runs). Records after failures were still processed successfully.
-- Python version and Docker environment: environment used python 3.12.3 on ubuntu linux, container used python 3.12.3-slim and was built and run using podman 4.9.3.
+- Mixed-run interpretation: native run processed 6 records (6 succeeded, 0 failed) and mixed run processed 8 records (4 succeeded, 4 expected failures), with 4 successful and 4 failed (normal supported failures, see native normal/mixed runs). Records after failures were still processed successfully.
+- Python version and Docker environment: environment used python 3.12.3 on ubuntu linux, container used python 3.12.3-slim and was built and run using podman 4.9.3 (was an emulator for docker).
 
 
 
