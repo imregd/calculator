@@ -85,6 +85,20 @@ def test_multiply_whitespace():
 	assert error_code == ""
 
 
+def test_multiply_whitespace_operand():
+	status, result, error_code = process_calculation("  multiply      ", "5   ", "   5  ")
+	assert status == "OK"
+	assert result == 25
+	assert error_code == ""
+
+
+def test_invalid_number_takes_priority_over_division_by_zero():
+    status, result, error_code = process_calculation("divide", "abc", "0")
+
+    assert status == "ERROR"
+    assert result == ""
+    assert error_code == "INVALID_NUMBER"
+
 def test_invalid_number():
 	status, result, error_code = process_calculation("multiply", "five", "5")
 	assert status == "ERROR"

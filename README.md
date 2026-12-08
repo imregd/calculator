@@ -30,7 +30,9 @@ this should give 42
 run batch calculator with an input CSV file:
 
 ```bash
-python3 batch_runner.py your_input.csv results.csv
+python3 batch_runner.py data/normal.csv results.csv
+
+python3 batch_runner.py data/mixed.csv mixed-results.csv
 ```
 
 the results are written to results.csv in this case
@@ -84,6 +86,12 @@ to enable the local pre-commit hook:
 git config core.hooksPath hooks
 ```
 
+make sure your hook has executable permissions:
+
+```bash
+chmod +x hooks/pre-commit
+```
+
 
 ## Running with docker
 
@@ -94,11 +102,30 @@ docker build -t calculator:1.0 .
 ```
 
 
+
 run batch calculator inside container:
 
 ```bash
 docker run  --rm -v .:/app calculator:1.0 python batch_runner.py data/normal.csv results.csv
 ```
+
+## Running smoke tests
+
+run:
+
+```bash
+./smoke_test.sh
+```
+
+
+## Versions used
+
+Python: 3.12.3
+pytest: 9.1.1
+OS: Ubuntu Linux
+Container tool: Docker (podman emulated 4.9.3)
+Container base image: python:3.12-slim
+
 ## Release Notes
 
 ## Version 1.0
